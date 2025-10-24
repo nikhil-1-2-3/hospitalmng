@@ -1,0 +1,124 @@
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<!-- Page Header -->
+<section class="hero-section" style="min-height: 40vh;">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center hero-content">
+                <h1 class="hero-title">Contact <span class="text-gradient">Us</span></h1>
+                <p class="hero-subtitle">Get in touch with us</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-4">
+            <!-- Contact Info -->
+            <div class="col-lg-4">
+                <div class="card-modern p-4 text-center h-100" data-aos="fade-up">
+                    <div class="mb-4">
+                        <i class="fas fa-map-marker-alt fa-3x text-gradient"></i>
+                    </div>
+                    <h4>Visit Us</h4>
+                    <p class="text-muted">
+                        123 Medical Center Drive<br>
+                        Healthcare City, HC 12345<br>
+                        United States
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card-modern p-4 text-center h-100" data-aos="fade-up" data-aos-delay="100">
+                    <div class="mb-4">
+                        <i class="fas fa-phone fa-3x text-gradient"></i>
+                    </div>
+                    <h4>Call Us</h4>
+                    <p class="text-muted">
+                        <a href="tel:+1234567890" class="text-decoration-none">+1 (234) 567-8900</a><br>
+                        <a href="tel:+1234567891" class="text-decoration-none">+1 (234) 567-8901</a><br>
+                        <small>24/7 Emergency Line</small>
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card-modern p-4 text-center h-100" data-aos="fade-up" data-aos-delay="200">
+                    <div class="mb-4">
+                        <i class="fas fa-envelope fa-3x text-gradient"></i>
+                    </div>
+                    <h4>Email Us</h4>
+                    <p class="text-muted">
+                        <a href="mailto:info@elitecare.com" class="text-decoration-none">info@elitecare.com</a><br>
+                        <a href="mailto:support@elitecare.com" class="text-decoration-none">support@elitecare.com</a><br>
+                        <small>We'll respond within 24 hours</small>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="row mt-5">
+            <div class="col-lg-8 mx-auto">
+                <div class="card-modern p-5" data-aos="zoom-in">
+                    <h3 class="text-center mb-4">Send Us a Message</h3>
+
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <i class="fas fa-check-circle me-2"></i>@TempData["Success"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <form method="post" asp-action="Contact">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="name" class="form-label">Your Name</label>
+                                <input type="text" class="form-control" id="name" name="name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">Your Email</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="subject" class="form-label">Subject</label>
+                                <input type="text" class="form-control" id="subject" name="subject" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+                            </div>
+                            <div class="col-12">
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-gradient btn-lg">
+                                        <i class="fas fa-paper-plane me-2"></i>Send Message
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Map Section -->
+<section class="bg-light" style="padding: 0;">
+    <div class="container-fluid p-0">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.1841629907713!2d-73.98823492404069!3d40.75797937139064!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25855c6480299%3A0x55194ec5a1ae072e!2sTimes%20Square!5e0!3m2!1sen!2sus!4v1705070400000!5m2!1sen!2sus" 
+            width="100%" 
+            height="450" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </div>
+</section>

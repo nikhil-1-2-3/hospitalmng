@@ -1,0 +1,76 @@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<section class="section-padding bg-light">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2 class="mb-0"><i class="fas fa-tachometer-alt me-2 text-gradient"></i>Admin Dashboard</h2>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="row g-4 mb-5">
+            <div class="col-lg-3 col-md-6">
+                <div class="card-modern p-4 text-center">
+                    <i class="fas fa-user-md fa-3x text-gradient mb-3"></i>
+                    <h3 class="mb-1">@ViewBag.TotalDoctors</h3>
+                    <p class="text-muted mb-0">Total Doctors</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="card-modern p-4 text-center">
+                    <i class="fas fa-calendar-check fa-3x text-gradient mb-3"></i>
+                    <h3 class="mb-1">@ViewBag.TotalAppointments</h3>
+                    <p class="text-muted mb-0">Total Appointments</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="card-modern p-4 text-center">
+                    <i class="fas fa-clock fa-3x text-warning mb-3"></i>
+                    <h3 class="mb-1">@ViewBag.PendingAppointments</h3>
+                    <p class="text-muted mb-0">Pending</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="card-modern p-4 text-center">
+                    <i class="fas fa-users fa-3x text-gradient mb-3"></i>
+                    <h3 class="mb-1">@ViewBag.TotalUsers</h3>
+                    <p class="text-muted mb-0">Registered Users</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card-modern p-4">
+                    <h5 class="mb-3"><i class="fas fa-calendar-alt me-2 text-gradient"></i>Appointments</h5>
+                    <p class="text-muted mb-3">Manage patient appointments</p>
+                    <a asp-action="Appointments" class="btn btn-gradient w-100">
+                        <i class="fas fa-eye me-2"></i>View Appointments
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card-modern p-4">
+                    <h5 class="mb-3"><i class="fas fa-user-md me-2 text-gradient"></i>Doctors</h5>
+                    <p class="text-muted mb-3">Manage doctor profiles</p>
+                    <a asp-action="Doctors" class="btn btn-gradient w-100">
+                        <i class="fas fa-eye me-2"></i>View Doctors
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card-modern p-4">
+                    <h5 class="mb-3"><i class="fas fa-plus-circle me-2 text-gradient"></i>Add Doctor</h5>
+                    <p class="text-muted mb-3">Add new doctor to system</p>
+                    <a asp-action="AddDoctor" class="btn btn-outline-gradient w-100">
+                        <i class="fas fa-plus me-2"></i>Add New Doctor
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,259 @@
+﻿@{
+    ViewData["Title"] = "Home";
+    var doctors = ViewBag.Doctors as List<HospitalWebsite.Models.Doctor> ?? new List<HospitalWebsite.Models.Doctor>();
+    var departments = ViewBag.Departments as List<HospitalWebsite.Models.Department> ?? new List<HospitalWebsite.Models.Department>();
+    var services = ViewBag.Services as List<HospitalWebsite.Models.Service> ?? new List<HospitalWebsite.Models.Service>();
+    var reviews = ViewBag.Reviews as List<HospitalWebsite.Models.Review> ?? new List<HospitalWebsite.Models.Review>();
+    var galleryImages = ViewBag.GalleryImages as List<HospitalWebsite.Models.GalleryImage> ?? new List<HospitalWebsite.Models.GalleryImage>();
+}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="floating-shape shape-1"></div>
+    <div class="floating-shape shape-2"></div>
+    <div class="floating-shape shape-3"></div>
+    
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 hero-content">
+                <h1 class="hero-title">
+                    Your Health Is Our <span class="text-gradient">Priority</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Excellence in Healthcare, Compassion in Care
+                </p>
+                <p class="hero-description">
+                    Experience world-class medical services with state-of-the-art technology and the most compassionate healthcare professionals dedicated to your well-being.
+                </p>
+                <div class="hero-buttons">
+                    <a asp-controller="Appointments" asp-action="Book" class="btn btn-light btn-lg me-3 mb-2">
+                        <i class="fas fa-calendar-check me-2"></i>Book Appointment
+                    </a>
+                    <a asp-controller="Home" asp-action="About" class="btn btn-outline-light btn-lg mb-2">
+                        <i class="fas fa-info-circle me-2"></i>Learn More
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6 hero-image d-none d-lg-block">
+                <img src="https://images.unsplash.com/photo-1638202993928-7267aad84c31?w=600&h=800&fit=crop" alt="Hospital" class="img-fluid">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6" data-aos="fade-up">
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-user-md"></i></div>
+                    <div class="stat-number">@(doctors.Count > 0 ? doctors.Count : 150)+</div>
+                    <div class="stat-label">Expert Doctors</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-hospital"></i></div>
+                    <div class="stat-number">@(departments.Count > 0 ? departments.Count : 25)+</div>
+                    <div class="stat-label">Departments</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-number">5000+</div>
+                    <div class="stat-label">Happy Patients</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-award"></i></div>
+                    <div class="stat-number">25+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Departments Section -->
+@if (departments.Count > 0)
+{
+    <section class="section-padding bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-aos="fade-up">Our <span class="text-gradient">Departments</span></h2>
+                <p data-aos="fade-up" data-aos-delay="100">Comprehensive medical services across specialized departments</p>
+            </div>
+            <div class="row g-4">
+                @for (int i = 0; i < Math.Min(6, departments.Count); i++)
+                {
+                    var dept = departments[i];
+                    <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="@(i * 100)">
+                        <div class="department-card">
+                            <div class="department-icon">
+                                <i class="@dept.IconClass"></i>
+                            </div>
+                            <h4>@dept.Name</h4>
+                            <p>@dept.Description</p>
+                            <a asp-controller="Services" asp-action="Index" class="btn btn-sm btn-outline-gradient">
+                                Learn More <i class="fas fa-arrow-right ms-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<!-- Services Section -->
+@if (services.Count > 0)
+{
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-aos="fade-up">Our <span class="text-gradient">Services</span></h2>
+                <p data-aos="fade-up" data-aos-delay="100">Dedicated to providing excellent medical care</p>
+            </div>
+            <div class="row g-4">
+                @for (int i = 0; i < Math.Min(6, services.Count); i++)
+                {
+                    var service = services[i];
+                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="@(i * 100)">
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i class="@service.IconClass"></i>
+                            </div>
+                            <h4>@service.Title</h4>
+                            <p>@service.Description</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<!-- Doctors Section -->
+@if (doctors.Count > 0)
+{
+    <section class="section-padding bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-aos="fade-up">Our <span class="text-gradient">Expert Doctors</span></h2>
+                <p data-aos="fade-up" data-aos-delay="100">Meet our team of highly qualified medical professionals</p>
+            </div>
+            <div class="row g-4">
+                @for (int i = 0; i < Math.Min(8, doctors.Count); i++)
+                {
+                    var doctor = doctors[i];
+                    <div class="col-lg-3 col-md-6" data-aos="flip-left" data-aos-delay="@(i * 100)">
+                        <div class="doctor-card">
+                            <div class="doctor-image">
+                                <img src="@doctor.ImageUrl" alt="@doctor.Name" onerror="this.src='https://ui-avatars.com/api/?name=@doctor.Name&size=300&background=667eea&color=fff'">
+                            </div>
+                            <div class="doctor-info">
+                                <h5 class="doctor-name">@doctor.Name</h5>
+                                <p class="doctor-specialization">@doctor.Specialization</p>
+                                <p class="mb-3"><small><i class="fas fa-building me-2"></i>@doctor.Department</small></p>
+                                <a asp-controller="Doctors" asp-action="Details" asp-route-id="@doctor.Id" class="btn btn-sm btn-outline-gradient">
+                                    View Profile
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="text-center mt-5" data-aos="fade-up">
+                <a asp-controller="Doctors" asp-action="Index" class="btn btn-gradient btn-lg">
+                    View All Doctors <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+}
+
+<!-- Gallery Section -->
+@if (galleryImages.Count > 0)
+{
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-aos="fade-up">Our <span class="text-gradient">Gallery</span></h2>
+                <p data-aos="fade-up" data-aos-delay="100">Take a visual tour of our state-of-the-art facilities</p>
+            </div>
+            <div class="row g-4">
+                @for (int i = 0; i < Math.Min(8, galleryImages.Count); i++)
+                {
+                    var image = galleryImages[i];
+                    <div class="col-lg-3 col-md-4 col-sm-6" data-aos="zoom-in" data-aos-delay="@(i * 50)">
+                        <div class="gallery-item">
+                            <img src="@image.ImageUrl" alt="@image.Title">
+                            <div class="gallery-overlay">
+                                <div class="gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                <h5>@image.Title</h5>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="text-center mt-5" data-aos="fade-up">
+                <a asp-controller="Gallery" asp-action="Index" class="btn btn-gradient btn-lg">
+                    View Full Gallery <i class="fas fa-images ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+}
+
+<!-- Reviews Section -->
+@if (reviews.Count > 0)
+{
+    <section class="section-padding bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-aos="fade-up">Patient <span class="text-gradient">Testimonials</span></h2>
+                <p data-aos="fade-up" data-aos-delay="100">What our patients say about us</p>
+            </div>
+            <div class="row g-4">
+                @for (int i = 0; i < Math.Min(6, reviews.Count); i++)
+                {
+                    var review = reviews[i];
+                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="@(i * 100)">
+                        <div class="review-card">
+                            <img src="@review.ImageUrl" alt="@review.PatientName" class="review-avatar" onerror="this.src='https://ui-avatars.com/api/?name=@review.PatientName&size=100&background=667eea&color=fff'">
+                            <div class="review-rating">
+                                @for (int j = 0; j < review.Rating; j++)
+                                {
+                                    <i class="fas fa-star"></i>
+                                }
+                            </div>
+                            <p class="mb-3">"@review.ReviewText"</p>
+                            <h6 class="mb-0">@review.PatientName</h6>
+                            <small class="text-muted">@review.Treatment</small>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<!-- CTA Section -->
+<section class="section-padding bg-gradient text-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8" data-aos="fade-right">
+                <h2 class="display-4 fw-bold mb-3">Ready to Get Started?</h2>
+                <p class="lead mb-0">Book an appointment with our expert doctors today and experience healthcare excellence.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end mt-4 mt-lg-0" data-aos="fade-left">
+                <a asp-controller="Appointments" asp-action="Book" class="btn btn-light btn-lg">
+                    <i class="fas fa-calendar-check me-2"></i>Book Now
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

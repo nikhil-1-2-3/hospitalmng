@@ -1,0 +1,112 @@
+@model HospitalWebsite.Models.Doctor
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<!-- Page Header -->
+<section class="hero-section" style="min-height: 40vh;">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center hero-content">
+                <h1 class="hero-title">Doctor Profile</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Doctor Details -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4" data-aos="fade-right">
+                <div class="card-modern text-center p-4">
+                    <img src="@Model.ImageUrl" alt="@Model.Name" class="img-fluid rounded-circle mb-4" style="width: 250px; height: 250px; object-fit: cover;" onerror="this.src='https://ui-avatars.com/api/?name=@Model.Name&size=300&background=667eea&color=fff'">
+                    <h3>@Model.Name</h3>
+                    <p class="text-gradient fw-bold fs-5">@Model.Specialization</p>
+                    @if (Model.IsAvailable)
+                    {
+                        <span class="badge bg-success mb-3">Available</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary mb-3">Not Available</span>
+                    }
+                    @if (Model.IsAvailable)
+                    {
+                        <div class="d-grid">
+                            <a asp-controller="Appointments" asp-action="Book" asp-route-doctorId="@Model.Id" class="btn btn-gradient btn-lg">
+                                <i class="fas fa-calendar-check me-2"></i>Book Appointment
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="col-lg-8" data-aos="fade-left">
+                <div class="card-modern p-4 mb-4">
+                    <h4 class="mb-4"><i class="fas fa-user me-2 text-gradient"></i>About</h4>
+                    <p>@(string.IsNullOrEmpty(Model.Bio) ? "An experienced and dedicated medical professional committed to providing excellent patient care." : Model.Bio)</p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="card-modern p-4">
+                            <h5 class="mb-3"><i class="fas fa-info-circle me-2 text-gradient"></i>Details</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-3">
+                                    <strong><i class="fas fa-building me-2"></i>Department:</strong><br>
+                                    <span class="ms-4">@Model.Department</span>
+                                </li>
+                                <li class="mb-3">
+                                    <strong><i class="fas fa-graduation-cap me-2"></i>Qualification:</strong><br>
+                                    <span class="ms-4">@Model.Qualification</span>
+                                </li>
+                                <li class="mb-3">
+                                    <strong><i class="fas fa-briefcase me-2"></i>Experience:</strong><br>
+                                    <span class="ms-4">@Model.Experience Years</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card-modern p-4">
+                            <h5 class="mb-3"><i class="fas fa-clock me-2 text-gradient"></i>Availability</h5>
+                            @if (Model.AvailableDays.Any())
+                            {
+                                <p><strong>Days:</strong></p>
+                                <p class="ms-3">@string.Join(", ", Model.AvailableDays)</p>
+                            }
+                            @if (!string.IsNullOrEmpty(Model.AvailableTime))
+                            {
+                                <p><strong>Time:</strong></p>
+                                <p class="ms-3">@Model.AvailableTime</p>
+                            }
+                            @if (!Model.AvailableDays.Any() && string.IsNullOrEmpty(Model.AvailableTime))
+                            {
+                                <p class="text-muted">Please contact the hospital for availability.</p>
+                            }
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="card-modern p-4">
+                            <h5 class="mb-3"><i class="fas fa-address-book me-2 text-gradient"></i>Contact</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    @if (!string.IsNullOrEmpty(Model.Email))
+                                    {
+                                        <p><i class="fas fa-envelope me-2"></i><a href="mailto:@Model.Email">@Model.Email</a></p>
+                                    }
+                                </div>
+                                <div class="col-md-6">
+                                    @if (!string.IsNullOrEmpty(Model.PhoneNumber))
+                                    {
+                                        <p><i class="fas fa-phone me-2"></i><a href="tel:@Model.PhoneNumber">@Model.PhoneNumber</a></p>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

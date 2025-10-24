@@ -1,0 +1,161 @@
+@model HospitalWebsite.Models.AppointmentViewModel
+@{
+    ViewData["Title"] = "Book Appointment";
+    var departments = ViewBag.Departments as List<HospitalWebsite.Models.Department> ?? new List<HospitalWebsite.Models.Department>();
+}
+
+<!-- Page Header -->
+<section class="hero-section" style="min-height: 40vh;">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center hero-content">
+                <h1 class="hero-title">Book an <span class="text-gradient">Appointment</span></h1>
+                <p class="hero-subtitle">Schedule your visit with our expert doctors</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding bg-light">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card-modern p-5" data-aos="zoom-in">
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <i class="fas fa-check-circle me-2"></i>@TempData["Success"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <form method="post" asp-action="Book">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="PatientName" class="form-label"></label>
+                                <input asp-for="PatientName" class="form-control" value="@User.Identity!.Name" placeholder="Your full name">
+                                <span asp-validation-for="PatientName" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="PatientEmail" class="form-label"></label>
+                                <input asp-for="PatientEmail" class="form-control" placeholder="Your email">
+                                <span asp-validation-for="PatientEmail" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="PhoneNumber" class="form-label"></label>
+                                <input asp-for="PhoneNumber" class="form-control" placeholder="Your phone number">
+                                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Department" class="form-label"></label>
+                                <select asp-for="Department" class="form-select" id="departmentSelect">
+                                    <option value="">Select Department</option>
+                                    @foreach (var dept in departments)
+                                    {
+                                        <option value="@dept.Name">@dept.Name</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="Department" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-12">
+                                <label asp-for="DoctorId" class="form-label"></label>
+                                <select asp-for="DoctorId" class="form-select" id="doctorSelect">
+                                    <option value="">Select a department first</option>
+                                    @if (Model?.AvailableDoctors != null && Model.AvailableDoctors.Any())
+                                    {
+                                        foreach (var doctor in Model.AvailableDoctors)
+                                        {
+                                            <option value="@doctor.Id" selected="@(Model.DoctorId == doctor.Id)">
+                                                @doctor.Name - @doctor.Specialization
+                                            </option>
+                                        }
+                                    }
+                                </select>
+                                <span asp-validation-for="DoctorId" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="AppointmentDate" class="form-label"></label>
+                                <input asp-for="AppointmentDate" type="date" class="form-control" min="@DateTime.Now.ToString("yyyy-MM-dd")">
+                                <span asp-validation-for="AppointmentDate" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="AppointmentTime" class="form-label"></label>
+                                <select asp-for="AppointmentTime" class="form-select">
+                                    <option value="">Select Time</option>
+                                    <option value="09:00 AM">09:00 AM</option>
+                                    <option value="10:00 AM">10:00 AM</option>
+                                    <option value="11:00 AM">11:00 AM</option>
+                                    <option value="12:00 PM">12:00 PM</option>
+                                    <option value="02:00 PM">02:00 PM</option>
+                                    <option value="03:00 PM">03:00 PM</option>
+                                    <option value="04:00 PM">04:00 PM</option>
+                                    <option value="05:00 PM">05:00 PM</option>
+                                </select>
+                                <span asp-validation-for="AppointmentTime" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-12">
+                                <label asp-for="Reason" class="form-label"></label>
+                                <textarea asp-for="Reason" class="form-control" rows="4" placeholder="Reason for visit (optional)"></textarea>
+                                <span asp-validation-for="Reason" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-gradient btn-lg">
+                                        <i class="fas fa-calendar-check me-2"></i>Book Appointment
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(document).ready(function() {
+            $('#departmentSelect').change(function() {
+                var department = $(this).val();
+                if (department) {
+                    $.ajax({
+                        url: '@Url.Action("GetDoctorsByDepartment", "Appointments")',
+                        type: 'GET',
+                        data: { department: department },
+                        success: function(doctors) {
+                            var doctorSelect = $('#doctorSelect');
+                            doctorSelect.empty();
+                            doctorSelect.append('<option value="">Select Doctor</option>');
+                            $.each(doctors, function(i, doctor) {
+                                doctorSelect.append($('<option>', {
+                                    value: doctor.id,
+                                    text: doctor.name + ' - ' + doctor.specialization
+                                }));
+                            });
+                        }
+                    });
+                } else {
+                    $('#doctorSelect').empty().append('<option value="">Select a department first</option>');
+                }
+            });
+
+            // Trigger change if department is already selected
+            @if (!string.IsNullOrEmpty(Model?.Department))
+            {
+                <text>$('#departmentSelect').trigger('change');</text>
+            }
+        });
+    </script>
+}

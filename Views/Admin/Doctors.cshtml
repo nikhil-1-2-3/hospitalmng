@@ -1,0 +1,74 @@
+@model List<HospitalWebsite.Models.Doctor>
+@{
+    ViewData["Title"] = "Manage Doctors";
+}
+
+<section class="section-padding bg-light">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <h2><i class="fas fa-user-md me-2 text-gradient"></i>Manage Doctors</h2>
+            </div>
+            <div class="col-md-6 text-end">
+                <a asp-action="AddDoctor" class="btn btn-gradient me-2">
+                    <i class="fas fa-plus me-2"></i>Add New Doctor
+                </a>
+                <a asp-action="Index" class="btn btn-outline-gradient">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="fas fa-check-circle me-2"></i>@TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        <div class="row g-4">
+            @foreach (var doctor in Model)
+            {
+                <div class="col-lg-4 col-md-6">
+                    <div class="card-modern p-3">
+                        <div class="row align-items-center">
+                            <div class="col-4">
+                                <img src="@doctor.ImageUrl" alt="@doctor.Name" class="img-fluid rounded-circle" style="width: 80px; height: 80px; object-fit: cover;" onerror="this.src='https://ui-avatars.com/api/?name=@doctor.Name&size=100&background=667eea&color=fff'">
+                            </div>
+                            <div class="col-8">
+                                <h6 class="mb-1">@doctor.Name</h6>
+                                <p class="text-muted small mb-0">@doctor.Specialization</p>
+                                <p class="small mb-2">@doctor.Department</p>
+                                @if (doctor.IsAvailable)
+                                {
+                                    <span class="badge bg-success">Available</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Unavailable</span>
+                                }
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="d-flex gap-2">
+                            <a asp-action="EditDoctor" asp-route-id="@doctor.Id" class="btn btn-sm btn-outline-primary flex-fill">
+                                <i class="fas fa-edit"></i> Edit
+                            </a>
+                            <form method="post" asp-action="ToggleDoctorAvailability" asp-route-id="@doctor.Id" class="flex-fill">
+                                <button type="submit" class="btn btn-sm btn-outline-warning w-100">
+                                    <i class="fas fa-toggle-on"></i> Toggle
+                                </button>
+                            </form>
+                            <form method="post" asp-action="DeleteDoctor" asp-route-id="@doctor.Id" class="flex-fill" onsubmit="return confirm('Delete this doctor?')">
+                                <button type="submit" class="btn btn-sm btn-outline-danger w-100">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

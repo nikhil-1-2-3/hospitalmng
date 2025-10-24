@@ -1,0 +1,146 @@
+@model List<HospitalWebsite.Models.Service>
+@{
+    ViewData["Title"] = "Our Services";
+    var departments = ViewBag.Departments as List<HospitalWebsite.Models.Department> ?? new List<HospitalWebsite.Models.Department>();
+}
+
+<!-- Page Header -->
+<section class="hero-section" style="min-height: 50vh;">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center hero-content">
+                <h1 class="hero-title">Our <span class="text-gradient">Services</span></h1>
+                <p class="hero-subtitle">Comprehensive healthcare solutions for you and your family</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Departments -->
+@if (departments.Count > 0)
+{
+    <section class="section-padding bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-aos="fade-up">Our <span class="text-gradient">Departments</span></h2>
+                <p data-aos="fade-up" data-aos-delay="100">Specialized care across multiple departments</p>
+            </div>
+            <div class="row g-4">
+                @for (int i = 0; i < departments.Count; i++)
+                {
+                    var dept = departments[i];
+                    <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="@(i * 100)">
+                        <div class="department-card">
+                            <div class="department-icon">
+                                <i class="@dept.IconClass"></i>
+                            </div>
+                            <h4>@dept.Name</h4>
+                            <p>@dept.Description</p>
+                            <p class="mb-0">
+                                <i class="fas fa-user-md me-2"></i>
+                                <span class="fw-bold">@dept.DoctorCount Doctors</span>
+                            </p>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<!-- Services -->
+@if (Model.Count > 0)
+{
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-aos="fade-up">Medical <span class="text-gradient">Services</span></h2>
+                <p data-aos="fade-up" data-aos-delay="100">Complete range of healthcare services</p>
+            </div>
+            <div class="row g-4">
+                @for (int i = 0; i < Model.Count; i++)
+                {
+                    var service = Model[i];
+                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="@(i * 100)">
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i class="@service.IconClass"></i>
+                            </div>
+                            <h4>@service.Title</h4>
+                            <p>@service.Description</p>
+                            @if (service.IsFeatured)
+                            {
+                                <span class="badge bg-gradient text-white">Featured</span>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<!-- Why Choose Us -->
+<section class="section-padding bg-light">
+    <div class="container">
+        <div class="section-title">
+            <h2 data-aos="fade-up">Why Choose <span class="text-gradient">Elite Care</span></h2>
+            <p data-aos="fade-up" data-aos-delay="100">Excellence in every aspect of healthcare</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6" data-aos="fade-up">
+                <div class="text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-hospital-alt fa-4x text-gradient"></i>
+                    </div>
+                    <h5>Modern Facilities</h5>
+                    <p class="text-muted">State-of-the-art medical equipment and infrastructure</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-users-cog fa-4x text-gradient"></i>
+                    </div>
+                    <h5>Expert Team</h5>
+                    <p class="text-muted">Highly qualified and experienced medical professionals</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-heartbeat fa-4x text-gradient"></i>
+                    </div>
+                    <h5>Patient Care</h5>
+                    <p class="text-muted">Compassionate and personalized patient-centered care</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-clock fa-4x text-gradient"></i>
+                    </div>
+                    <h5>24/7 Emergency</h5>
+                    <p class="text-muted">Round-the-clock emergency services available</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="section-padding bg-gradient text-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8" data-aos="fade-right">
+                <h2 class="display-5 fw-bold mb-3">Need Medical Assistance?</h2>
+                <p class="lead mb-0">Book an appointment with our specialists today</p>
+            </div>
+            <div class="col-lg-4 text-lg-end mt-4 mt-lg-0" data-aos="fade-left">
+                <a asp-controller="Appointments" asp-action="Book" class="btn btn-light btn-lg">
+                    <i class="fas fa-calendar-check me-2"></i>Book Appointment
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

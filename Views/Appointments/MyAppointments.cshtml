@@ -1,0 +1,104 @@
+@model List<HospitalWebsite.Models.Appointment>
+@{
+    ViewData["Title"] = "My Appointments";
+}
+
+<!-- Page Header -->
+<section class="hero-section" style="min-height: 40vh;">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center hero-content">
+                <h1 class="hero-title">My <span class="text-gradient">Appointments</span></h1>
+                <p class="hero-subtitle">View and manage your appointments</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding bg-light">
+    <div class="container">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="fas fa-check-circle me-2"></i>@TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        @if (Model.Count > 0)
+        {
+            <div class="row g-4">
+                @foreach (var appointment in Model)
+                {
+                    var statusClass = appointment.Status switch
+                    {
+                        "Confirmed" => "success",
+                        "Pending" => "warning",
+                        "Cancelled" => "danger",
+                        "Completed" => "info",
+                        _ => "secondary"
+                    };
+
+                    <div class="col-12" data-aos="fade-up">
+                        <div class="card-modern p-4">
+                            <div class="row align-items-center">
+                                <div class="col-lg-8">
+                                    <div class="d-flex align-items-start">
+                                        <div class="flex-shrink-0">
+                                            <div class="bg-gradient text-white rounded p-3 text-center" style="min-width: 80px;">
+                                                <div class="fs-4 fw-bold">@appointment.AppointmentDate.Day</div>
+                                                <div class="small">@appointment.AppointmentDate.ToString("MMM yyyy")</div>
+                                            </div>
+                                        </div>
+                                        <div class="flex-grow-1 ms-4">
+                                            <h5 class="mb-2">
+                                                <i class="fas fa-user-md me-2 text-gradient"></i>@appointment.DoctorName
+                                            </h5>
+                                            <p class="mb-2">
+                                                <i class="fas fa-building me-2"></i><strong>Department:</strong> @appointment.Department
+                                            </p>
+                                            <p class="mb-2">
+                                                <i class="fas fa-clock me-2"></i><strong>Time:</strong> @appointment.AppointmentTime
+                                            </p>
+                                            @if (!string.IsNullOrEmpty(appointment.Reason))
+                                            {
+                                                <p class="mb-0">
+                                                    <i class="fas fa-notes-medical me-2"></i><strong>Reason:</strong> @appointment.Reason
+                                                </p>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                                    <span class="badge bg-@statusClass fs-6 mb-3">@appointment.Status</span>
+                                    <div>
+                                        <small class="text-muted">Booked on @appointment.CreatedAt.ToString("MMM dd, yyyy")</small>
+                                    </div>
+                                    @if (appointment.Status == "Pending" || appointment.Status == "Confirmed")
+                                    {
+                                        <form method="post" asp-action="Cancel" asp-route-id="@appointment.Id" class="mt-3" onsubmit="return confirm('Are you sure you want to cancel this appointment?');">
+                                            <button type="submit" class="btn btn-outline-danger btn-sm">
+                                                <i class="fas fa-times me-1"></i>Cancel Appointment
+                                            </button>
+                                        </form>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <i class="fas fa-calendar-times fa-5x text-muted mb-4"></i>
+                <h3>No appointments yet</h3>
+                <p class="text-muted mb-4">Book your first appointment with our expert doctors</p>
+                <a asp-action="Book" class="btn btn-gradient btn-lg">
+                    <i class="fas fa-calendar-plus me-2"></i>Book Appointment
+                </a>
+            </div>
+        }
+    </div>
+</section>
